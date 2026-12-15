@@ -1,0 +1,92 @@
+setcps (152/60/4)
+
+hush
+
+d4
+  $ slice 4 "{4 2 <5 7> 1 <2 4 7>}%8"
+  $ s "breaks152"
+  # timescale (152/140)
+  # legato 1
+
+d1 $ slow 32 $ striateBy 32 (1/16) $ sound "bev"
+
+hush
+
+do
+  d1
+    $ stack [
+      n "3!4" # s "gab" # lpf "500"
+      ,
+      n "[~ 1]!4" #  s "808oh" # rel 0.50 # lpf 9000
+      ,
+      n "[~ 1]!2" # s "808bd" # lpf 7000
+      ,
+      n "0(3,8) 0(5,8)" #  s "808oh" # rel 0.1
+    ]
+  d4
+    $ n "<0 3 -5 0>"
+    # s "superfm"
+    # octave 4
+    # lpf 500
+    # rel 2
+  d5
+    $ echo 4 0.25 0.8
+    $ n "~ ~ ~ <[12,7] [10,7]>"
+    # "supersquare"
+    # octave 6
+    # lpf 1000
+    # rel 0.12
+
+
+d6
+  $ s "<bev _ _ _>"
+  # cut 1
+
+d1
+  -- $ n "<7 -5 3 -5 0 -7 -5 . 5 2 -2 -7 . 7 3 0 -5 . 5 -2>"
+  $ echo 2 0.2 0.8
+  $ cat [
+    n "b5 e5 g5 b4 e5 g4 e4 b5"
+    ,
+    n "a5 d5 fs5 a4 d5 d4 a4 a5"
+    ,
+    n "b5 c5 g5 c5 g4 c5 g4 e5"
+    ,
+    n "a5 fs4 d4 d5 fs4 fs5 d5 a5"
+  ]
+  # s "superchip"
+  # rel 0.2
+
+d2
+  $ cat [
+    n "b3 e4"
+    ,
+    n "a3 d3"
+    ,
+    n "b3 g3"
+    ,
+    n "a3 fs3"
+  ]
+  # s "superchip"
+  # lpf 1000
+  # rel 1
+
+hush
+
+d1 $ s "fs3" # s "superfm"
+
+d1
+  -- $ echo 3 0.09 0.8
+  $ cat [
+    n "0 3 7 0 3 7 10 12"
+    ,
+    n "0 3 7 0 3 7 8 10" |- n 5
+    -- ,
+    -- n "0 3 7 0 3 7 11 12" |- n 4,
+    -- n "0 3 7 0 3 7 11 12" |- n 4
+  ]
+  # s "superchip"
+  # octave 4
+  # rel 0.1
+
+hush

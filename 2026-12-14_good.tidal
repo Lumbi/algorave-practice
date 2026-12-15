@@ -1,0 +1,86 @@
+setcps (128/60/4)
+
+hush
+
+do
+  d8
+    $ stack
+    [
+      n "0!4" # s "superkick"
+        # silence
+      ,
+      sometimes (press) $ sometimes (ply 2) $ degrade $ n "0!16" # s "808oh:1" # rel 0.123
+      ,
+      n "~ ~ 0 ~ . ~ ~ 0 ~ . ~ . ~ ~ 0 ~" # s "808oh:1"
+      ,
+      every 2 (ghost) $ n "~ 0 ~ 0" # s "cp" # rel 0.123
+      ,
+      n "~ . ~ ~ 1 ~ . ~ . ~ ~ 0 ~" # s "808" # rel 0.2
+      ,
+      ghost $ n "~ ~ 1 ~ . 1 ~ 1 ~ . ~ ~ 1 ~ . ~ 1 ~ ~" # s "808" # rel 0.2
+    ]
+    # lpf 1000
+    # room 0.1
+    # sz 0.1
+  d1
+    $ superimpose (|+ n 7)
+    $ superimpose (|+ n 12)
+    $ n "<f2 f2 [gs2 ds2] as2>"
+    # s "supersaw"
+    # lpf 200
+    # tremolodepth 2
+    # tremolorate (range 2 3 sine)
+    # room 0.1
+    # sz 0.1
+  d2
+    $ jux (rev)
+    $ sometimes (ply 2)
+    $ cat [
+      n "f5 gs5 c6 ds6 f6 gs6 c7 ds7"
+      ,
+      n "f5 gs5 c6 ds6 f6 gs6 c7 ds7"
+      ,
+      n "f5 gs5 c6 ds6 f6 gs6 c7 ds7"
+      ,
+      n "as4 d5 f5 gs5 as5 d6 f6 gs6"
+    ]
+    |+ n "{-12 0 12}%8"
+    # s "supersaw"
+    # amp 0.3
+    # lpf 600
+    # rel (0.05 + perlin * 0.05)
+    # room 0.1
+    # sz 0.1
+  d3
+    $ struct (ascii "<g a b u>")
+    $ jux (|+ n 12)
+    $ cat [
+      n "[gs _ _ f] g _ _"
+      ,
+      n "[gs _ _ f] g _ _"
+      ,
+      n "[gs _ _ f] ds _ _"
+      ,
+      n "[gs _ _ ds] f _ _"
+    ]
+    # s "superhoover"
+    # lpf 1000
+    # rel 0.2
+    # pan (perlin)
+    # silence
+  d4
+    $ echo 2 0.125 0.5
+    $ slice 8 "[~ <3 3 5 5>]!4"
+    $ s "<rave:0 rave:0 rave:1 rave:1>"
+    # lpf 500
+    # cut 1
+    # silence
+  d5
+    $ sometimes (ply 2)
+    $ sometimes (press)
+    $ slice 8 "3 5 3 5"
+    $ s "bev"
+    # cut 1
+    # freq "<400 300 600>"
+    # hpf 2000
+    # rel 0.5

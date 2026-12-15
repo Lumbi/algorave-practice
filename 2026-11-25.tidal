@@ -1,0 +1,83 @@
+setcps (120/60/4)
+
+hush
+
+d1
+  $ n "0 3 7 8 7 3"
+  # s "rhodes"
+  # octave 5
+  # att 0.05
+  # rel 0.5
+  # gain 0.8
+
+d1
+  -- $ superimpose (rev)
+  $ arp "up" -- "<converge converge diverge diverge>"
+  $ n (scale "minor" "<d'maj7 b'min7 g'maj7 a'maj7>")
+  # s "superfm"
+  # octave 2 -- "<4 6 5 4 3 5>"
+  # att 0.2
+  # rel 0.2
+  # gain 1
+  # lpf 1000
+
+d2
+  $ superimpose (|+ n "<7 [7,12] 7 [7,12]>")
+  $ degrade
+  $ struct (ascii "<x y>")
+  $ n "<0 0 3 3 5 5 8 8>"
+  # s "superfm"
+  # octave 5
+  # att 0
+  # rel 0.1
+  # gain 0.8
+  -- # lpf "1000 800 900 500"
+
+d2
+  $ press
+  $ struct (ascii "x")
+  $ n (scale "minor" "<d'maj7 b'min7 g'maj7 a'maj7>")
+  # s "superfm"
+  # octave 5
+  # att 0
+  # rel 1
+  # lpf 200
+
+d2
+  $ echo 2 (1/4) 0.8
+  $ superimpose (|+ n "<7 7 -5 7>")
+  $ struct ("<t(3,8) t(5,8)>")
+  $ n "<0 4 9 4>"
+  # s "supersquare"
+  # octave 4
+  # att 0
+  # rel 0.2
+  -- # lpf 4000
+
+ -- [0] [2] [4] [5] [7] [9] [11] [12]
+
+
+d2
+  -- $ superimpose (# s "bev")
+  -- $ jux rev
+  $ every 3 (rev)
+  $ slice 8 (run 16 |% "<3 5 7 9 11>")
+  $ s "<bev _ _ _ _ _ _ _>"
+  # cut 1
+
+do
+  d3
+    $ stack [
+      n "3!4" # s "gab" # lpf 4000 # silence
+      ,
+      n "~ 0 ~ <0 [0 0]>" # s "cp" # rel 0.1 # lpf 3000
+      ,
+      n "[~ ~ 0 ~]!4" # s "808oh" # rel 0.1
+    ]
+
+d4
+  $ slice 16 "[0 1 2 1 4 1 <2 [7 15]> 1]!2"
+  $ s "breaks152"
+  # timescale (152/120)
+  # cut 1
+  # silence

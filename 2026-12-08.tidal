@@ -1,0 +1,81 @@
+setcps (128/60/4)
+
+hush
+
+  -- i , III , VI , iv
+  --  1 2 3  4 5 6  7
+  -- "c d ds f g gs as c"
+
+do
+  d8
+    $ stack [
+      n "~ ~ 0 ~ . ~ 0 ~ ~ . 0 ~ ~ 0 . ~ ~ 0 ~" # s "super808:3"
+        # silence
+      ,
+      n "0!4" # s "super808:1" # voice 1
+        # silence
+      ,
+      n "0 ~ ~ 0 . ~ ~ <0 ~> <~ 0> . ~ 0 ~ ~ . 0 <~ 0> ~ ~" # s "gabba:1"
+      ,
+      n "~ 0 ~ 0" # s "cp" # rel 0.2
+      ,
+      n "0!16" # s "808oh:0" # rel 0.1
+      ,
+      n "[~ 0]!4" # s "808oh:1" # rel 0.3
+    ]
+    # silence
+  d1
+    -- $ struct ("t _ ~ t . ~ ~ t _ . t _ ~ ~ . t _ ~ ~")
+    -- $ struct "t ~ ~ t . ~ ~ <t ~> <~ t> . ~ t ~ ~ . t <~ t> ~ ~"
+    $ jux rev
+    $ struct ("t [~ t _ _]")
+    $ n "<c ds gs f>"
+    # s "supersaw"
+    # rel 4
+    # octave "2"
+    # lpf 400
+    # tremolorate 8
+  d2
+    $ echo 2 0.125 0.8
+    $ struct (ascii "g")
+    $ arp "<diverge converge>"
+    $ n "<[c,ds,g] [ds,g,c] [gs,c,ds] [f,gs,as]>"
+    # s "superchip"
+    # octave "{6 7}%8"
+    # rel 0.1
+    # silence
+  d2
+    $ jux rev
+    $ mask "~ t t t ~ t t t ~ t t t ~ t t t"
+    $ every 4 (rev)
+    $ struct "t ~ t ~ . ~ t t ~ . ~ ~ ~ ~ . t ~ t ~"
+    $ n "<[c,ds,g] [ds,g,c] [gs,c,ds] [f,gs,as]>"
+    # s "supersaw"
+    # octave 6
+    # rel 0.1
+    # lpf 700
+  d3
+    $ echo 8 0.125 0.9
+    $ n "<[~ [g c] ~ ~]>"
+    # s "supersaw"
+    # octave 6
+    # rel 0.1
+    # hpf 5000
+  d4
+    $ press
+    $ struct ("t t t t")
+    $ n "<c ds gs f>"
+    # s "supersaw"
+    # rel 0.5
+    # octave 3
+    # tremolorate 16
+    # lpf 200
+    # silence
+  d5
+    $ every 2 (rev)
+    $ sometimes (ply 2)
+    $ slice 8 "0 ~ 5 2 . 2 ~ 4 ~ . 2 3 5 ~ . 1 ~ 5 ~"
+    $ s "{rave:0 rave:1 rave:2 rave:3}%8"
+    # legato 1
+    # cut 1
+    # lpf 500

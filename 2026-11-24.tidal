@@ -1,0 +1,78 @@
+setcps (140/60/4)
+
+hush
+
+d1
+  $ sometimes (|+ n 7)
+  $ echo 3 (1/4) 0.8
+  $ struct (ascii "<x y>")
+  $ slow 4
+  $ arp "converge"
+  $ n "[0,2,3,5,7,8,10]"
+  # s "superfm"
+  # rel 0.1
+
+d2
+  $ n "0 0"
+  # s "supersquare"
+  # octave 3
+  # rel 1
+
+d3
+  $ stack
+  [
+    n "3 ~ 3 ~" # s "gab" # rel 0.1
+    ,
+    n "3 ~ 3 ~" # s "gab" # rel 0.1
+    ,
+    n "0!8" # s "808oh" # rel 0.1
+  ]
+
+d1
+  $ struct (ascii "<G>")
+  $ stack [
+    n "<[0] [9] [5] [7]>" |- n 12
+    ,
+    n "<[4] [2] [-2] [0]>"
+    ,
+    n "<[14] [16] [12] [14]>"
+  ]
+  |+ n 2
+  # s "supersaw"
+  # octave 6
+  # att 0.1
+  # rel 0.1
+
+d2
+  $ superimpose (|+ n 7)
+  $ struct (ascii "<S O S>")
+  -- $ echo 4 (1/4) 0.9
+  $ n "<[2] [4] [0] [2]>"
+  # s "supersquare"
+  # rel 0.2
+  # gain 1.1
+
+d5
+  -- $ slice 8 "0 1 2 3 4 5 6 7"
+  $ slow 2
+  $ chop 8
+  $ s "breaks152"
+  # timescale  (152/120)
+  # cut 1
+
+hush
+
+d1 $ n "3!8" # s "808oh" # rel 0.06 # octave 5
+
+d2 $ chop 8 $ s "bev" # cut 1 # lpf 1000 # fshift "<1 -1 2 0>"
+
+d2 $ chop 2 $ sound "breaks152" # timescale (152/120) # cut 1
+
+d5 $ chop 8 $ sound "breaks152" # timescale (152/120) # cut 1
+
+d5
+  $ rarely (ply 2)
+  $ slice 8 "<3 7> <4 2> <7 6 3> <5 6> <1 5> <2 6 4> 3 <6 7>"
+  $ sound "breaks152"
+  # cut 1
+  # lpf "400 450 500"

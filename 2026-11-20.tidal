@@ -1,0 +1,59 @@
+do
+  setcps (128/60/4)
+  d1
+    $ almostNever (ply 2)
+    $ iter' 4
+    $ chop 8
+    $ s "breaks152"
+    # cut 1
+
+    d2 $ s "808oh:3!8" # rel 0.1
+
+panic
+
+    d3
+      $ sometimes (press)
+      $ outside 2 (bite 3 (run 8))
+      $ arp "down"
+      $ n "<g'min f'maj>"
+      # s "supersquare"
+      # octave 3
+      # lpf 500
+      # rel "0.1 0.2 0.1 0.3 0.1 0.2"
+
+  d2
+    $ stack
+    [
+      n "<0 7 5 7>"
+      ,
+      press $ n "<3 5 9 7>"  |+ n 12
+      ,
+      n "<12 12 10 12>" |+ n 24
+    ]
+    |+ n 7
+    # s "superchip"
+    # octave 3
+    # rel 0.2
+    # room 1 # sz 0.1
+    # silence
+
+    d3
+      $ n "<7 7 5 0>!4"
+      # s "superchip"
+      # octave 2
+      # att 0.2
+      # rel 0.2
+      # room 1 # sz 0.1
+      # silence
+
+      d1
+        $ stack
+        [
+          fast 4 $ s "808bd:4",
+          fast 2 $ s "~ cp",
+          s "808oh!8"
+        ]
+        # room 1 # sz 0.1
+        # silence
+
+  hush

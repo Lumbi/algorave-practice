@@ -1,0 +1,90 @@
+-- perc
+
+d1
+  $ n "0"
+  # s "super808" # voice 0 -- tick-like
+
+d1
+  $ s "super808:0" # voice 1 -- deep % wobbly
+  # lpf 100
+  # gain 1.5
+
+d1
+  $ s "sossnare:0!2"  -- noisy snare
+  # voice 0.1
+  # rel 0.5
+
+d1
+  $ s "super808:9" -- hich pitch chirp
+  # rel 0.1
+
+d1
+  $ s "808oh:0!4" -- closed hat
+
+d1
+  $ s "808oh:1!4" -- open hat
+
+d1
+  $ s "cp:0!2" # rel 0.3 -- clean clap
+
+-- bass
+
+d1
+  $ n "0"
+  # s "supersquare"
+  # semitone "7"
+  # lfo 0
+
+d1
+  $ n "0"
+  # s "superhoover"
+  # octave 4
+  # lpf 1000
+
+d1
+  $ n "0"
+  # s "superzow"
+  # octave 3
+  # rel 1
+
+d1
+  $ n "0"
+  # s "supertron"
+  # octave 3 -- octave 5
+  # rel 1
+
+d1
+  $ n "0"
+  # s "supercomparator"
+  # octave 3 -- octave 5
+  # hold 0.5
+  # rel 0.4
+
+d1
+  $ n "0"
+  # s "superhammond"
+  # octave 3
+  # hold 0.8
+  # rel 0.4
+  # att 0.05
+
+-- lead
+
+d1
+  # s "superfork"
+  # octave 5
+  # hold 0.5
+  # rel 0.4
+
+-- top
+d1
+  $ n "0"
+  # s "supervibe"
+  # octave 6
+  # rel 0.8
+
+d1
+  $ n "0"
+  $ s "supersiren" -- careful
+  # sustain 1
+  # cut 1

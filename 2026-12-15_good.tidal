@@ -1,0 +1,69 @@
+setcps (128/60/4)
+
+hush
+
+do
+  d12
+    $ stack
+    [
+      n "0!4" # s "super808"
+        # silence
+      ,
+      n "0 ~ ~ 0 . ~ ~ 0 ~ . ~ 0 ~ ~ . 0" # s "super808"
+        # silence
+      ,
+      n "~ ~ ~ <0 [~ 0]>" # s "808"
+        # silence
+      ,
+      n "~ 0 ~ <0 0 0 [0 ~ 0 0]>" # s "cp" # coarse 4
+        # silence
+      ,
+      n "~ ~ 0 ~ . ~ 0 ~ ~ . 0 ~ ~ 0 . 0 ~ ~ ~"
+        # s "808oh" # rel 0.1 # amp 1.2
+      ,
+      n "~ 0 ~ 0 ~ 0 ~ 0" # s "808oh" # amp 3.7
+        # silence
+    ]
+    # lpf 4000
+  d1
+    $ off 0.25 (|+ n 7)
+    $ n "<c g>"
+    # s "feedbackPad3"
+    # legato 1
+    # silence
+  d2
+    $ superimpose (|+ n 7)
+    $ n "<[c3,g3] [as2,ds3] [c3,f3] [ds2,gs3]>"
+    # s "cs80leadMH"
+    # rel 4
+    # tremolodepth 2
+    # tremolorate (range 2 3 sine)
+    # lpf 2000
+  d3
+    $ jux (rev)
+    $ superimpose (|+ n 12)
+    $ sometimes (ply 2)
+    $ n "c ds g d f as g c"
+    # s "supersquare"
+    # octave "{6 7}%8"
+    # rel 0.1
+    # amp 0.2
+    # lpf 200
+    # silence
+  d4
+    $ press
+    $ struct "t t t <t t t [t t]>"
+    $ n "<c3 as3 f3 gs3>"
+    # s "supersquare"
+    # lpf 9000
+    # rel 0.12
+  d5
+    $ ghost
+    $ every 3 (rev)
+    $ sometimes (press)
+    $ sometimes (ply 2)
+    $ slice 8 "4 ~ ~ 5 . ~ ~ 4 ~ . 5 ~ ~ 4 . 5 ~ ~ ~"
+    $ s "rave:1"
+    # legato 1
+    # lpf 4000
+    # rel 0.2

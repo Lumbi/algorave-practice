@@ -1,0 +1,69 @@
+setcps (144/60/4)
+
+hush
+
+d8
+  $ stack [
+    n "0 ~ ~ 0 . ~ ~ 0 ~ . ~ 0 ~ ~ . 0 " # s "gabba:3"
+    ,
+    fast 2 $ "~ 0" # s "cp" # rel 0.2 # gain 1.1
+    ,
+    n "~ ~ 0 ~ . ~ 0 ~ ~ . <0 ~> <~ 0> ~ 0 . ~ ~ 0 ~ " # s "sossnare:0"
+    ,
+    n "0!4" # s "gabba:1"
+      # silence
+    ,
+    n "[~ 0]!4" # "808oh" # gain 1.1
+    ,
+    n "~ ~ 0 ~ . ~ 0 ~ ~ . 0 ~ ~ 0 . ~ ~ 0 ~ " # s "808:7" # gain 1.1
+  ]
+  # lpf 4000
+
+d1
+  $ stack [
+    n "<0 _ _ _>"
+    ,
+    n "<<7 3 5 0> _ _ _>" |+ n 12 # gain 0.9
+  ]
+  # s "superhammond"
+  # octave 3
+  # tremolodepth 2
+  # tremolorate 8
+  # rel 8
+
+d2
+  $ echo 2 0.2 0.9
+  $ every 2 (rev)
+  $ struct (ascii "<f p a h>")
+  $ n "<<7 3 5 0> _ _ _>"
+  # s "supersquare"
+  # octave 5
+  # rel 0.1
+  # lpf 500
+
+d3
+  $ superimpose (|+ n 7)
+  $ echo 7 0.12 (0.8)
+  $ n "~ ~ ~ [12 7]"
+  # s "supersquare"
+  # octave "7"
+  # lpf 1000
+  # rel "0.2"
+  # crush 2
+
+d4
+  $ sometimes (ply 2)
+  $ every 2 (rev)
+  $ superimpose (|+ n "5 12 7 12")
+  $ n "{0 3 5 10 12 15 17}%8"
+  # s "supersquare"
+  # octave "5 4 3 4 5"
+  # lpf "400 600 300 800 500"
+  # rel 0.1
+
+d5
+  $ sometimes (ply 2)
+  $ slice 8 "[0|1|2|3|4]!4"
+  $ s "rave:0"
+  # lpf 500
+  # legato 1
