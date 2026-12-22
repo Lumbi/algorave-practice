@@ -1,0 +1,71 @@
+setcps (128/60/4)
+
+hush
+
+do
+d1
+  $ off 0.5 (|+ n 14)
+  $ off 0.25 (|+ n 12)
+  $ off 0.125 (|+ n 7)
+  $ struct "t(5,16)"
+  $ n "<-7 -9 -11 -9>"
+  # s "supersaw"
+  # octave 3
+  # rel 0.1
+  # legato 1 -- "1 2 3"
+  # amp 0.2
+  # lpf 5000
+d2
+  $ struct "t(7,16,<0 2>)"
+  $ s "super808!4"
+  # legato 2
+d3
+  $ s "~ cp ~ <cp cp cp [cp ~ cp cp]>" # rel 0.32
+d4
+  $ n "~ 0 ~ 0 ~ 0 ~ ~" # s "hihat1" # octave 5 # rel 0.33
+d5
+  $ superimpose (|+ n 12)
+  $ press
+  $ struct ("t t t t")
+  $ n "<0 0 [5 3] [5 3]>"
+  # s "noQuarter"
+  # octave 2
+  # rel 4
+
+do
+d1
+  $ every 3 (rev)
+  $ struct "t _ _ _ _ _ t _ _ t _ _ t _ _ _"
+  $ n "<f3 f3 ds3 ds3 g3 g3 c3 c3>"
+  # s "moogBass"
+  # rel 2
+d2
+  $ silence
+d3
+  $ stack [
+    n "<gs4 gs4 g4 g4 c4 c4 ds4 ds4>"
+    ,
+    n "<c5 c5 as4 as4 ds5 ds5 g5 g5>"
+  ]
+  # s "feedbackPad1"
+  # amp 0.3
+d4 $ silence
+d5
+  $ n "0"
+  # s "prayerBell"
+  # amp 0.1
+d6
+  $ every 3 (rev)
+  $ struct (ascii "<g u b i g a b u>")
+  $ n "<[ds f] [<d g> as] [g f]>"
+  # s "xylophone"
+  # octave 6
+  # amp 0.3
+  # rel 0.2
+  # lpf 500
+d7 $ silence
+d8
+  $ s "breaks152"
+  # timescale (152/128)
+  # cut 1
+  # lpf 1000

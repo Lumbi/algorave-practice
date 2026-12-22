@@ -1,0 +1,53 @@
+setcps (152/60/4)
+
+hush
+
+do
+d1
+  $ superimpose (|+ n 12)
+  $ struct "<t(5,16) t(5,16,4)>"
+  $ n "<c ds f gs c ds as gs>"
+  # s "sawSynth"
+  # octave 2
+  # amp 0.2
+  # rel 0.4
+  # legato "2!15 1.1"
+  # lpf 100
+  # pan (slow 2 $ range (0.4) (0.6) sine)
+d2
+  $ stack [
+    n "<c _ _ _ g _ _ _>"
+    ,
+    n "<g _ _ _ c6 _ _ _>"
+  ]
+  # s "apadMH"
+  # amp 0.8
+  # tremolodepth 2
+  # tremolorate 3
+d3
+  $ off 0.125 (|+ n 12)
+  $ sometimes (ply 2)
+  $ arp "<diverge converge>"
+  $ n "[c,ds,f,gs,c,ds,as,gs]"
+  # s "laserbeam"
+  # octave 6
+  # rel 0.1
+  # amp 0.5
+  # silence
+d4 $ silence
+d5 $ silence
+d6 $ silence
+d7 $ silence
+d8
+  $ every 2 (mask "t t t [t t f f]")
+  $ superimpose (# freq 220)
+  $ superimpose (# freq 880)
+  $ stack [
+      sometimes (ply 2) $ n "0!8" # s "{808:1 808oh}%8" # rel 0.1 # coarse 8
+      ,
+      mask "f t t t" $ ghost $ n "[~ 0]!2" # s "jungle:3" # rel 0.3 # amp 1.5 # coarse 8
+      ,
+      n "0 0 . ~ ~ ~ <0 ~> . ~ ~ 0 <~ 0> . ~ " # s "gabba:1" # amp 0.5
+  ]
+  # room 0.1
+  # sz 0.1

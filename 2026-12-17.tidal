@@ -1,0 +1,66 @@
+setcps (128/60/4)
+
+hush
+
+do
+d1
+  $ n "[~ 7]!4"
+  # s "trig_demo"
+  # silence
+d2 $ silence
+d3
+  $ stack [
+    n "<c3 _ f3 ds3 as2 _ g3 ds3>" # s "superhammond"
+    ,
+    n "<c3 _ f3 ds3 as2 _ g3 ds3>" # s "moogBass" |+ n 12
+    ,
+    n "<c3 _ f3 ds3 as2 _ g3 ds3>" # s "moogBass" |+ n (12+7)
+  ]
+d4
+  $ n "c5 c5 c5 c5"
+  # s "ikedaBass"
+  # rel 0.3
+  # amp 0.6
+  # silence
+d5
+  $ rolled
+  $ press
+  $ n "<[g4,as4] [as4,d5]>"
+  # s "feedbackPad2"
+  # silence
+d6
+  $ ghost
+  $ every 2 (rev)
+  $ off 0.125 (|+ n "{7 12}%8")
+  $ struct "<t(5,16) t(5,16,4) t(7,16)>"
+  $ cat [
+    n "<[f5 ds4] [as5 g5] [g5 ds5]>"
+    ,
+    n "<[as5 ds5] [as5 g5] [g5 ds5]>"
+  ]
+  # s "laserbeam"
+  # rel 0.8
+  # legato 1.33
+  # amp 0.6
+  # pan sine
+d7
+  $ struct (ascii "<g u b i g a b u>")
+  $ slice 16 "<3 3 6 6>"
+  $ s "bev"
+  # legato 1
+  # amp 2
+  # rel 0.5
+d8
+  $ stack [
+      n "<0(5,16) 0(5,16,4)>" # s "gabba:1" # legato 2 # amp 1
+        # silence
+      ,
+      n "~ 0 ~ <0 [0 ~ ~ 0]>" # s "cp" # rel 0.33 # amp 0.6
+        # silence
+      ,
+      n "[~ 0]!4" # s "808oh:1" # rel 0.33
+      ,
+      n "<0(11,16) 0(11,16,4)>" # s "808oh" # rel 0.1
+  ]
+  # room 0.2
+  # sz 0.1
