@@ -26,7 +26,7 @@ d8
   # lpf 1000
   # room 0.1
   # sz 0.1
-  # silence
+  -- # silence
 
 d2
   -- $ struct "t _ _ ~ . ~ ~ t . ~ ~ t _ . ~ t _ ~"

@@ -33,7 +33,6 @@ d3
   # octave 6
   # rel 0.1
   # amp 0.5
-  # silence
 d4 $ silence
 d5 $ silence
 d6 $ silence
@@ -45,7 +44,7 @@ d8
   $ stack [
       sometimes (ply 2) $ n "0!8" # s "{808:1 808oh}%8" # rel 0.1 # coarse 8
       ,
-      mask "f t t t" $ ghost $ n "[~ 0]!2" # s "jungle:3" # rel 0.3 # amp 1.5 # coarse 8
+      mask "f t t t" $ ghost $ n "[~ 0]!2" # s "jungle:3" # rel 0.3 # amp 1.5 # coarse 1
       ,
       n "0 0 . ~ ~ ~ <0 ~> . ~ ~ 0 <~ 0> . ~ " # s "gabba:1" # amp 0.5
   ]
