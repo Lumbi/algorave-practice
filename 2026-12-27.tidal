@@ -1,0 +1,43 @@
+setcps (128/60/4)
+
+hush
+
+d1 $ silence
+d2 $ silence
+d3 $ silence
+d4 $ silence
+d5 $ silence
+
+d6
+  $ superimpose (|+ n 12)
+  $ struct ("t!4")
+  $ n "<f2 ds2 c2 as2>"
+  # s "superhammond"
+  # lpf 500
+  # rel 1
+  # legato 1
+
+d7
+  $ superimpose (|+ n 7)
+  $ superimpose (|+ n 12)
+  $ striate "<2 4>"
+  $ arp "<converge diverge>"
+  $ n "[f4,ds4,c4,as4]"
+  # s "laserbeam"
+  # lpf 300
+  # amp (range 0.3 0.5 sine)
+  # silence
+
+d8
+  $ superimpose (# freq 220)
+  $ stack [
+    ghost $ n "0(5,16)" # s "future:0"
+    ,
+    mask "f t t t" $ ghost $ n "~ 0 ~ 0" # s "jungle:3" # amp 1.2 # rel 0.18 # octave 3
+    ,
+    n "0 0 ~ ~ . ~ ~ 0 ~ . ~ . ~" # s "super808"
+    ,
+    degrade $ n "[0|1]*16" # s "808oh" # rel 0.1
+    ,
+    n "0(3,8) <0 0 . 0 ~ 0 0>" # s "808" # octave "3 4 5"
+  ]
