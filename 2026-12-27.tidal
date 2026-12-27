@@ -10,7 +10,7 @@ d5 $ silence
 
 d6
   $ superimpose (|+ n 12)
-  $ struct ("t!4")
+  $ struct ("t _ t _")
   $ n "<f2 ds2 c2 as2>"
   # s "superhammond"
   # lpf 500
@@ -28,16 +28,85 @@ d7
   # amp (range 0.3 0.5 sine)
   # silence
 
-d8
+do
+  let
+    perc = id
+      $ superimpose (# freq 220)
+      $ stack
+        [
+          ghost $ n "0(5,16)" # s "future:0"
+          ,
+          mask "f t t t" $ ghost $ n "~ 0 ~ 0" # s "jungle:3" # amp 1.2 # rel 0.18 # octave 3
+          ,
+          n "0 0 ~ ~ . ~ ~ 0 ~ . ~ . ~" # s "super808"
+          ,
+          degrade $ n "[0|1]*16" # s "808oh" # rel 0.1
+          ,
+          n "0(3,8) <0 0 . 0 ~ 0 0>" # s "808" # octave "3 4 5"
+        ]
+  let
+    perc2 = id
+      $ n "0 0 0 0"
+      # s "future:1"
+  let
+    perc3 = id
+      $ n "0 0 0 0"
+      # s "supersquare"
+  -- d8 $ perc
+  anticipate "hello" $ perc3
+
+
+
+perc = id
+  $ superimpose (# freq 220)
+  $ stack
+    [
+      ghost $ n "0(5,16)" # s "future:0"
+      ,
+      mask "f t t t" $ ghost $ n "~ 0 ~ 0" # s "jungle:3" # amp 1.2 # rel 0.18 # octave 3
+      ,
+      n "0 0 ~ ~ . ~ ~ 0 ~ . ~ . ~" # s "super808"
+      ,
+      degrade $ n "[0|1]*16" # s "808oh" # rel 0.1
+      ,
+      n "0(3,8) <0 0 . 0 ~ 0 0>" # s "808" # octave "3 4 5"
+    ]
+
+perc2 = id
   $ superimpose (# freq 220)
   $ stack [
-    ghost $ n "0(5,16)" # s "future:0"
+    n "0(5,16,4)" # s "super808"
     ,
-    mask "f t t t" $ ghost $ n "~ 0 ~ 0" # s "jungle:3" # amp 1.2 # rel 0.18 # octave 3
+    n "~ 0 ~ 0" # s "cp"
     ,
-    n "0 0 ~ ~ . ~ ~ 0 ~ . ~ . ~" # s "super808"
-    ,
-    degrade $ n "[0|1]*16" # s "808oh" # rel 0.1
+    n "[~ 0]!4" # s "808oh:1" # rel 0.23
     ,
     n "0(3,8) <0 0 . 0 ~ 0 0>" # s "808" # octave "3 4 5"
   ]
+
+lead = id
+  $ superimpose (|+ n 7)
+  $ superimpose (|+ n 12)
+  $ striate "<2 4>"
+  $ arp "<converge diverge>"
+  $ n "[f4,ds4,c4,as4]"
+  # s "laserbeam"
+  # lpf 1000
+  # amp (range 0.3 0.5 sine)
+
+d8 $ perc
+
+jump 7 $ cat [perc , perc2]
+
+wait 7 1 $ cat [perc, perc2]
+
+anticipateIn 8 1 $ lead
+
+hush
+
+do
+  d1 $ lead
+
+jumpIn' 1 1 $ lead
+
+jumpIn' 2 1 $ cat [perc, perc2]
