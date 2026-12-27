@@ -109,4 +109,25 @@ do
 
 jumpIn' 1 1 $ lead
 
-jumpIn' 2 1 $ cat [perc, perc2]
+jumpIn' 2 4 $ cat [perc, perc2]
+
+
+d2 $ cat [perc, perc2]
+
+pads = id
+  $ n "[c2,c3,c4,g4]"
+  # s "bassWarsaw"
+
+d4
+  $ n "[c2,g2,c3,c4,g4,<ds5 d5 c5 as4 gs4>]"
+  # s "bassWarsaw"
+
+d5
+  $ echo 2 0.125 0.8
+  $ sometimes (ply 2)
+  $ degrade
+  $ sometimes (rev)
+  $ arp "<diverge converge>"
+  $ n "{[c5,c6,g6,ds6]}%4"
+  # s "laserbeam"
+  # rel 0.1
