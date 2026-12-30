@@ -1,0 +1,41 @@
+setcps (128/60/4)
+
+hush
+
+d1
+  $ echo 2 0.125 0.8
+  $ superimpose (|+ n 12)
+  $ superimpose (|+ n 7)
+  $ fast 2
+  $ n "~ [c4 g4] ~ [~ g4]"
+  # s "supersquare"
+  # rel 0.1
+  # lpf "{2500 3000 1000}%8"
+
+d2
+  $ superimpose (|+ n 12)
+  $ superimpose (|+ n 7)
+  $ n "<c3 _ as2 _ g2 _ f2 _>"
+  # s "superhammond"
+
+d3
+  $ superimpose (|+ n 12)
+  $ echo 2 0.25 0.8
+  $ fast 2
+  $ arp "<converge diverge>"
+  $ n "[c5,g5,as5,c6,ds6] ~"
+    |+ n "{0 7 12 7}%16"
+  # s "laserbeam"
+  # rel 0.1
+  # amp 0.7
+
+d8
+  $ superimpose (# freq 880)
+  $ superimpose (# freq 220)
+  $ stack [
+    n "<0(3,8,2) 0(3,8)> 0(2,8)" # s "super808"
+    ,
+    ghost $ n "~ 0 ~ 0" # s "cp" # amp 0.7 # rel 0.25
+    ,
+    sometimes (ply 2) $ degrade $ n "{[0|1]}%16" # s "808oh" # amp 0.2 # rel 0.1
+  ]
