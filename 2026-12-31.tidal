@@ -1,0 +1,47 @@
+setcps (144/60/4)
+
+hush
+
+d1
+  $ struct (ascii "<x y>")
+  $ superimpose (|+ n 14)
+  $ superimpose (|+ n 12)
+  $ superimpose (|+ n 7)
+  $ n "<c c c gs>"
+  # s "superhammond"
+  # octave 3
+  # lpf 1000
+  # rel 0.5
+  # legato 2
+
+d2
+  $ off 0.125 (|+ n 7)
+  $ fast 2
+  $ sometimes (ply 2)
+  $ degrade
+  $ arp "<converge diverge>"
+  $ n (scale "minor" "[0,2,5,7]")
+    |+ n "{[12|7|0]}%4"
+  # s "{[supersquare|supersaw]}%4"
+  # rel "{[0.25|0.125]}%16"
+  # legato 2
+  # amp 0.7
+  # silence
+
+d3
+  $ n "c ds g ds"
+  # s "supersaw"
+  # octave 6
+  # rel 0.125
+
+d12
+  $ superimpose (# freq 220)
+  $ stack [
+    n "0 0 . ~ . ~ 0 . ~ " # s "super808"
+    ,
+    ghost $ n "~ 0 ~ <0 0 0 [~ 0]>" # s "cp" # rel 0.23
+    ,
+    sometimes (press) $ degrade $ n "{[0|1]}%16" # s "808oh" # rel 0.08
+  ]
+  # room 0.1
+  # sz 0.1
